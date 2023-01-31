@@ -15,8 +15,9 @@
 2) Gateway - 10.0.17.2
 3) DNS - 10.0.17.2
 4) Search Domain - 480.local
-## Hostname
 
+## Hostname
+` hostnamectl set-hostname xubuntu-480`
 
 # Snapshot
 1) Take a snapshot after script is done running
