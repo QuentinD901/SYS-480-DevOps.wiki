@@ -21,6 +21,9 @@ In this milestone we are going to begin using an Active Directory login to vcent
          sudo sysctl -w net.ipv6.conf.default.disable_ipv6=1
          sudo sysctl -w net.ipv6.conf.lo.disable_ipv6=1
          ```
+
+![image](https://user-images.githubusercontent.com/59927935/216937141-c94c802a-255a-45b1-ad42-77007907c0cd.png)
+
   * Pull, read, and run the following
     * ```
       #!/bin/sh
@@ -57,4 +60,9 @@ In this milestone we are going to begin using an Active Directory login to vcent
 
       echo "remove git repo and then issue a shutdown - h now"
       ```
+
+![image](https://user-images.githubusercontent.com/59927935/216937538-66e1585f-778c-445c-9962-c1acd47a20d5.png)
+
+![image](https://user-images.githubusercontent.com/59927935/216937663-6abd4869-7ce2-497d-8cc9-5dc217322a66.png)
+
   * Shutdown, Remove CD and take a Snapshot called "Base"
