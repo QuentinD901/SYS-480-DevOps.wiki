@@ -91,9 +91,10 @@ In this milestone we are going to begin using an Active Directory login to vcent
 * Enter the following when prompted
   * Clone VM: : `ubuntu.22.04.1.base`
   * Snapshot Name: `Base` 
+  * Network Adapter: `480-WAN`
   * New Clone Name: `awx` 
  
-![image](https://user-images.githubusercontent.com/59927935/216943542-2c0d42c4-3d4b-47cf-97e1-52c2a4570946.png)
+![image](https://user-images.githubusercontent.com/59927935/216945577-f5cd62d8-78b5-4987-83bb-ce2b6f31bc12.png)
 
 * Confirm Creation
 
