@@ -4,8 +4,7 @@ In this module we are going to install ADDS, DNS, and DHCP on Windows Server Cor
 ## Sysprep
 1. The first step is to sysprep the machine and create a baseline. **Download the run the following script**
 
-`
-Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+` Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
 Start-Service sshd
 # a good time to complete via remote ssh
 Set-Service -Name sshd -StartupType 'Automatic'
@@ -19,6 +18,5 @@ Write-Host "Pull down unattend.xml and then sysprep the box"
 wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/windows/unattend.xml -Outfile C:\Unattend.xml
 C:\Windows\System32\Sysprep\sysprep.exe /oobe /generalize /unattend:C:\unattend.xml
 Write-Host "Set Power to High Performance"
-powercfg -setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c
-`
+powercfg -setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c`
 
