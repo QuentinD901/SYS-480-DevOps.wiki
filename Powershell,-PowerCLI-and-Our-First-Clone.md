@@ -1,4 +1,4 @@
-In this milestone we are going to  install powershell and powercli on xubuntu-wan and hand extract the base VMs from dc1.
+In this milestone we are going to begin using an Active Directory login to vcenter.  We will also install powershell and powercli on xubuntu-wan and hand extract the base VMs from dc1, xubuntu and vyos
 
 ## Ansible and PowerCLI Dependencies
 * Download, read, and run the Ansible bash script on xubuntu-wan
