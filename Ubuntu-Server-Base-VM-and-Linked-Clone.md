@@ -5,7 +5,7 @@ In this milestone we are going to begin using an Active Directory login to vcent
 
 ![image](https://user-images.githubusercontent.com/59927935/216931814-2239d209-3509-40ec-9cd1-88f4ff39e203.png)
 
-# Ubuntu VM
+## Ubuntu VM
 * Crate an ubuntu server base vm with the following settings 
 
 ![image](https://user-images.githubusercontent.com/59927935/216935163-c5617676-1b84-4eb0-bea3-bca94b4e2049.png)
@@ -65,4 +65,36 @@ In this milestone we are going to begin using an Active Directory login to vcent
 
 ![image](https://user-images.githubusercontent.com/59927935/216937663-6abd4869-7ce2-497d-8cc9-5dc217322a66.png)
 
-  * Shutdown, Remove CD and take a Snapshot called "Base"
+  * Shutdown 
+
+![image](https://user-images.githubusercontent.com/59927935/216940972-60a16839-b818-4669-b435-f2a3bbc58eec.png)
+  
+  * Remove CD 
+
+![image](https://user-images.githubusercontent.com/59927935/216941271-2036a61e-e3fe-4512-8853-0642f7fc7802.png)
+
+  * Take a Snapshot called "Base"
+
+![image](https://user-images.githubusercontent.com/59927935/216941455-cedf7003-ba73-41c1-b2d1-4eeb5e76430f.png)
+
+![image](https://user-images.githubusercontent.com/59927935/216941547-4ea8c004-f890-40cb-80bd-ee2662db002a.png)
+
+## Create AWX via Script
+* Connect to ESXi
+
+![image](https://user-images.githubusercontent.com/59927935/216942743-0a5f0a78-77c8-41dc-b8dd-acae9ddff51b.png)
+
+* Run the [cloner](https://github.com/QuentinD901/SYS-480-DevOps/blob/main/src/scripts/PowerShell/cloner.ps1) script on xubuntu-wan via pwsh
+
+![image](https://user-images.githubusercontent.com/59927935/216942626-c8477de1-4116-4440-8e08-9f46b658f40b.png)
+
+* Enter the following when prompted
+  * Clone VM: : `ubuntu.22.04.1.base`
+  * Snapshot Name: `Base` 
+  * New Clone Name: `awx` 
+ 
+![image](https://user-images.githubusercontent.com/59927935/216943542-2c0d42c4-3d4b-47cf-97e1-52c2a4570946.png)
+
+* Confirm Creation
+
+![image](https://user-images.githubusercontent.com/59927935/216943697-70d2621f-2cb2-4e81-83bf-1d42bbc84459.png)
