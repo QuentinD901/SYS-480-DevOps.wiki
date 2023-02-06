@@ -47,3 +47,28 @@ Write-Host $PSVersionTable
   * `Set-PowerCLIConfiguration -Scope User -ParticipateInCEIP $false` Select A when prompted 
 
 ![image](https://user-images.githubusercontent.com/59927935/216914189-399d222d-e938-4f2b-8f91-9eef3e45c1f6.png)
+
+## Interacting with PWSH
+### Connect to vcenter
+### Setting Variable
+* DC1
+`$vm = Get-VM -Name dc01`
+* Snapshot
+`$snapshot=Get-Snapshot -Vm $vm -Name "Base"`
+* Vmhost
+`$vmhost=Get-VMHost -Name "192.168.7.39"`
+* Datastore
+`$ds=Get-Datastore -Name "datastore1-super29"`
+*Linked Clone
+`$linkedClone= "{0}.linked" -f $vm.name`
+* Linked VM
+`$linkedVM = New-VM -LinkedClone -Name $linkedClone -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds`
+* New VM
+`$newVM = New-VM -Name "server2019.core.base" -VM $linkedVM -VMHost $vmhost -Datastore $ds`
+* Snapshot the new VM
+`$newVM | New-Snapshot -Name "Base"`
+* Clean-up
+`$linkedVM | Remove-VM # Press Y when prompted`
+
+## Automation
+### Cloner.ps1
