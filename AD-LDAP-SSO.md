@@ -1,4 +1,4 @@
-In this module we are going to begin using an Active Directory login to vcenter.
+In this milestone we are going to begin using an Active Directory login to vcenter.  We will also install powershell and powercli on xubuntu-wan and hand extract the base VMs from dc1, xubuntu and vyos
 
 ## OU & Service Accounts
 * Within Server Manager > Tools > Users and Computers
