@@ -4,19 +4,34 @@ In this module we are going to install ADDS, DNS, and DHCP on Windows Server Cor
 ## Sysprep
 1. The first step is to sysprep the machine and create a baseline. **Download the run the following script**
 
-` Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+``` 
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
 Start-Service sshd
 # a good time to complete via remote ssh
 Set-Service -Name sshd -StartupType 'Automatic'
 Set-ItemProperty "HKLM:\Software\Microsoft\Powershell\1\ShellIds" -Name ConsolePrompting -Value $true
 New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force
-Write-Host "Create a deployer user: Enter Password"
-$pw = Read-Host -AsSecureString
-New-LocalUser -Name deployer -Password $pw -AccountNeverExpires -PasswordNeverExpires:$true
-Add-LocalGroupMember -Group Administrators -Member deployer
+#Write-Host "Create a deployer user: Enter Password"
+#$pw = Read-Host -AsSecureString
+#New-LocalUser -Name deployer -Password $pw -AccountNeverExpires -PasswordNeverExpires:$true
+#Add-LocalGroupMember -Group Administrators -Member deployer
 Write-Host "Pull down unattend.xml and then sysprep the box"
 wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/windows/unattend.xml -Outfile C:\Unattend.xml
 C:\Windows\System32\Sysprep\sysprep.exe /oobe /generalize /unattend:C:\unattend.xml
 Write-Host "Set Power to High Performance"
-powercfg -setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c`
+powercfg -setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c
+```
 
+2. Now is a good time to take a snapshot
+    - Right click on DC1 in the Navigator bar > Snapshots > Take Snapshot
+
+![image](https://user-images.githubusercontent.com/59927935/216863084-99dd85aa-c4f0-4233-bd9a-150ea0b261c5.png)
+ 
+3. turn DC1 back on and set the Administrator password
+
+## Networking
+1. DC1 need to be changed to the 480-WAN segment
+    - Right cick DC1 on the Navigator bar > Edit Settings 
+![image](https://user-images.githubusercontent.com/59927935/216863556-46fc5684-2cd0-40aa-a86f-7d8da7a37ffb.png)
+    - 
+    - 
