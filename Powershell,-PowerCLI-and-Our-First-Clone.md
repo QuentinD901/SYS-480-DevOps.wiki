@@ -140,6 +140,13 @@ $linkedClone= "{0}.linked" -f $vm.name
 # Assigns Linked VM variable
 $linkedVM = New-VM -LinkedClone -Name $linkedClone -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds
 
+
+# Prompts user for Network Adapter
+$netInput = Read-Host -Prompt "Enter the Network Adapter you want to assign: "
+
+# Assigns Network Adapter
+$net = $linkedVM | Get-NetworkAdapter | Set-NetworkAdpater -NetworkName $netInput
+
 # Prompts user for New VM to name
 $nvmInput = Read-Host -Prompt "Enter a name for your New Clone: "
 
