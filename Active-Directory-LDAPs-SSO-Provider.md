@@ -21,6 +21,9 @@ In this module we are going to begin using an Active Directory login to vcenter.
 
 ![image](https://user-images.githubusercontent.com/59927935/216884686-8c3cd36d-bef9-42a1-ba2e-fc7930ac4380.png)
 
+* Create vcenter-admins group and add q-adm as a member
+
+* Add q-adm to Accounts OU
 
 ## LDAPs - Enterprise Certificate Authority
 * Install Active Directory Certificate Authority by running the following commands
@@ -29,6 +32,9 @@ In this module we are going to begin using an Active Directory login to vcenter.
 
 ![image](https://user-images.githubusercontent.com/59927935/216883486-6d3a975c-1b49-4e2c-b7d5-cff788ab5375.png)
 
+* Export cert to ca.cert
+  * Run `openssl s_client -connect 10.0.17.4:636 -showcerts` to get the certificate 
+  * save the cert to ca.cert 
 
 ## SSO 
 * GO to the Administration tab in vCenter
@@ -54,6 +60,33 @@ In this module we are going to begin using an Active Directory login to vcenter.
 
 * Select vcenter
 
+![image](https://user-images.githubusercontent.com/59927935/216899612-a8fb9636-b347-41ee-b13f-dad6b3bac6b8.png)
+
+* Open the console and press F12
+
+![image](https://user-images.githubusercontent.com/59927935/216900014-1fd8d323-b498-46b9-b0c9-144645c9672b.png)
+
+* Provide root password
+
+![image](https://user-images.githubusercontent.com/59927935/216900096-41347b66-adf8-4152-9e84-b136d63bb37b.png)
+ 
+* Press F11 to restart
+![image](https://user-images.githubusercontent.com/59927935/216900199-e7e53823-10ef-4183-a498-377c49760531.png)
 
 ### Identity Provider
+* Within vCenter go to Administration > SSO > Configuration > Identity Provider > Identity Sources > Add
+
+![image](https://user-images.githubusercontent.com/59927935/216906365-e41ac089-61c9-466b-bd77-3fac6e64836f.png)
+
+* Edit the config to match the following (upload ca.cert)
+
+![image](https://user-images.githubusercontent.com/59927935/216907636-801324d2-db96-44b5-8858-c11d88058ee5.png)
+
 ### Administrators
+* Within * Within vCenter go to Administration > SSO > Users and Groups> Groups, select **Edit Administrators**
+
+![image](https://user-images.githubusercontent.com/59927935/216908204-3f20dbc0-5058-4848-b860-9fadc92a93fd.png)
+
+* Search within quentin.local for vcenter-admins and add it to the Admins group 
+
+![image](https://user-images.githubusercontent.com/59927935/216908519-6942faf6-ded4-4270-af97-3dea077dcf58.png)
