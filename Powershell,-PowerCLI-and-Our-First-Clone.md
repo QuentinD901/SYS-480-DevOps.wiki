@@ -49,26 +49,102 @@ Write-Host $PSVersionTable
 ![image](https://user-images.githubusercontent.com/59927935/216914189-399d222d-e938-4f2b-8f91-9eef3e45c1f6.png)
 
 ## Interacting with PWSH
+* Use the `pwsh` command to spawn a PS shell
+
+![image](https://user-images.githubusercontent.com/59927935/216919651-5afad18e-b82f-43f0-befa-8e369c975ae1.png)
+
 ### Connect to vcenter
+* Assign vcenter instance as a variable and login
+
+![image](https://user-images.githubusercontent.com/59927935/216919760-e1e9b1c7-784c-4500-836b-793cb3d2f01d.png)
+
 ### Setting Variable
+* First list all VMs to know names :)
+
+![image](https://user-images.githubusercontent.com/59927935/216919937-ed5f9a81-575e-4ab0-aa30-28e5cf72ee70.png)
+
 * DC1
-`$vm = Get-VM -Name dc01`
+  * `$vm = Get-VM -Name dc01`
+
+![image](https://user-images.githubusercontent.com/59927935/216919993-5a16dc7a-1bce-461b-af64-468ff9418c4d.png)
+
 * Snapshot
-`$snapshot=Get-Snapshot -Vm $vm -Name "Base"`
+  * `$snapshot=Get-Snapshot -Vm $vm -Name "Base"`
+
+![image](https://user-images.githubusercontent.com/59927935/216920085-1adc79c7-3212-4f4b-bfbd-b3c83c3f9d07.png)
+
 * Vmhost
-`$vmhost=Get-VMHost -Name "192.168.7.39"`
+  * `$vmhost=Get-VMHost -Name "192.168.7.39"`
+
+![image](https://user-images.githubusercontent.com/59927935/216920143-694dede0-1586-49bc-9272-4976e54d7c04.png)
+
 * Datastore
-`$ds=Get-Datastore -Name "datastore1-super29"`
+  * `$ds=Get-Datastore -Name "datastore1-super29"`
+
+![image](https://user-images.githubusercontent.com/59927935/216920205-35f22b38-7c3e-415f-9e19-3ec442cd3053.png)
+
 *Linked Clone
-`$linkedClone= "{0}.linked" -f $vm.name`
+  * `$linkedClone= "{0}.linked" -f $vm.name`
+
+![image](https://user-images.githubusercontent.com/59927935/216920253-e5212a26-afe1-4bc0-a0d3-c0761e2c06ab.png)
+
 * Linked VM
-`$linkedVM = New-VM -LinkedClone -Name $linkedClone -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds`
+  * `$linkedVM = New-VM -LinkedClone -Name $linkedClone -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds`
+
+![image](https://user-images.githubusercontent.com/59927935/216920282-ade52361-c85c-4254-adc1-a8327cfee443.png)
+
 * New VM
-`$newVM = New-VM -Name "server2019.core.base" -VM $linkedVM -VMHost $vmhost -Datastore $ds`
+  * `$newVM = New-VM -Name "server2019.core.base" -VM $linkedVM -VMHost $vmhost -Datastore $ds`
+
+![image](https://user-images.githubusercontent.com/59927935/216920321-fbb93be1-7c66-4548-b835-d918c0dcae68.png)
+
 * Snapshot the new VM
-`$newVM | New-Snapshot -Name "Base"`
-* Clean-up
-`$linkedVM | Remove-VM # Press Y when prompted`
+  * `$newVM | New-Snapshot -Name "Base"`
+
+![image](https://user-images.githubusercontent.com/59927935/216920360-3f55a9fa-ce66-4527-87ae-e859719c1af2.png)
+
+* Clean-up and Confirm
+  * `$linkedVM | Remove-VM # Press Y when prompted`
+
+![image](https://user-images.githubusercontent.com/59927935/216920409-7d22f35f-d7fd-4b58-8285-eedb86a2e95c.png)
+
+![image](https://user-images.githubusercontent.com/59927935/216920479-dc92b6a2-8253-401f-8b04-6b312874af6a.png)
 
 ## Automation
 ### Cloner.ps1
+```
+# Prompts user for VM to clone
+$vmInput = Read-Host -Prompt "Enter the VM you would like to clone: "
+
+# Assign VM variable
+$vm = Get-VM -Name $vmInput1
+
+# Prompts user for VM to clone
+$ssInput = Read-Host -Prompt "Enter the Snapshot name for $vmInput here: "
+# Snapshot
+$snapshot=Get-Snapshot -Vm $vm -Name "$ssInput
+
+# Assigns Vmhost variable
+$vmhost=Get-VMHost -Name "192.168.7.39"
+
+# Assigns Datastore variable
+$ds=Get-Datastore -Name "datastore1-super29"
+
+# Assigns Linked Clone variable
+$linkedClone= "{0}.linked" -f $vm.name
+
+# Assigns Linked VM variable
+$linkedVM = New-VM -LinkedClone -Name $linkedClone -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds
+
+# Assigns New VM variable 
+$newVM = New-VM -Name "server2019.core.base" -VM $linkedVM -VMHost $vmhost -Datastore $ds
+
+# Snapshot the new VM
+$newVM | New-Snapshot -Name "Base"
+
+# Clean-up 
+$linkedVM | Remove-VM # Press Y when prompted
+
+# Confirm 
+Get-VM
+```
