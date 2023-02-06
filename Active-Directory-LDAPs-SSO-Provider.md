@@ -39,9 +39,21 @@ In this module we are going to begin using an Active Directory login to vcenter.
 
 ![image](https://user-images.githubusercontent.com/59927935/216886025-ab7ddaf7-3f2a-4393-ae97-ce17d9fb5082.png)
 
-* 
+* Select Active Directory Domain under Type and click **Join AD**
 
+![image](https://user-images.githubusercontent.com/59927935/216899094-e2da12dc-32f4-46a9-b3f2-c99daee45ed1.png)
+
+* Assign domain and provide Domain Admin credentials 
+
+![image](https://user-images.githubusercontent.com/59927935/216899389-df9505d7-6af5-436f-8a68-669edc1cf02d.png)
 
 ### Reboot vCenter 
+* Within ESXi Navigate to Virtual Machines
+
+![image](https://user-images.githubusercontent.com/59927935/216899554-e9449508-3bd7-4742-9d37-a969db789ee9.png)
+
+* Select vcenter
+
+
 ### Identity Provider
 ### Administrators
