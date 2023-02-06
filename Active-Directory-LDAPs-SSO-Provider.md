@@ -90,3 +90,8 @@ In this module we are going to begin using an Active Directory login to vcenter.
 * Search within quentin.local for vcenter-admins and add it to the Admins group 
 
 ![image](https://user-images.githubusercontent.com/59927935/216908519-6942faf6-ded4-4270-af97-3dea077dcf58.png)
+
+## Test Login 
+* Log out and log back in with q-adm@quentin.local
+
+![image](https://user-images.githubusercontent.com/59927935/216909044-95dd3d9c-44a4-41da-875e-450a58402c04.png)
