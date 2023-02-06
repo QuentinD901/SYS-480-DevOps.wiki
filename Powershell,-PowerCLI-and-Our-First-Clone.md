@@ -111,18 +111,22 @@ Write-Host $PSVersionTable
 ![image](https://user-images.githubusercontent.com/59927935/216920479-dc92b6a2-8253-401f-8b04-6b312874af6a.png)
 
 ## Automation
+Now it is time to automate everything we just did above. Future me and others you are welcome here it is done for you (Will be updated in the future to DUMB it down with menus - keep it simple)
 ### Cloner.ps1
 ```
+# Lists options to clone from
+Get-VM
+echo ""
 # Prompts user for VM to clone
 $vmInput = Read-Host -Prompt "Enter the VM you would like to clone: "
 
 # Assign VM variable
-$vm = Get-VM -Name $vmInput1
+$vm = Get-VM -Name $vmInput
 
 # Prompts user for VM to clone
 $ssInput = Read-Host -Prompt "Enter the Snapshot name for $vmInput here: "
 # Snapshot
-$snapshot=Get-Snapshot -Vm $vm -Name "$ssInput
+$snapshot=Get-Snapshot -Vm $vm -Name $ssInput
 
 # Assigns Vmhost variable
 $vmhost=Get-VMHost -Name "192.168.7.39"
@@ -136,14 +140,17 @@ $linkedClone= "{0}.linked" -f $vm.name
 # Assigns Linked VM variable
 $linkedVM = New-VM -LinkedClone -Name $linkedClone -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds
 
+# Prompts user for New VM to name
+$nvmInput = Read-Host -Prompt "Enter a name for your New Clone: "
+
 # Assigns New VM variable 
-$newVM = New-VM -Name "server2019.core.base" -VM $linkedVM -VMHost $vmhost -Datastore $ds
+$newVM = New-VM -Name $nvmInput -VM $linkedVM -VMHost $vmhost -Datastore $ds
 
 # Snapshot the new VM
 $newVM | New-Snapshot -Name "Base"
 
-# Clean-up 
-$linkedVM | Remove-VM # Press Y when prompted
+# Clean-up - Press 'Y' when prompted 
+$linkedVM | Remove-VM
 
 # Confirm 
 Get-VM
