@@ -99,3 +99,6 @@ In this milestone we are going to begin using an Active Directory login to vcent
 * Confirm Creation
 
 ![image](https://user-images.githubusercontent.com/59927935/216943697-70d2621f-2cb2-4e81-83bf-1d42bbc84459.png)
+
+* Confirm DHCP 
+![image](https://user-images.githubusercontent.com/59927935/216946787-f5395735-0433-4ff1-93d3-0f93f2bd880e.png)
