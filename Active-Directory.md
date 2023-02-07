@@ -102,7 +102,7 @@ Add-DnsServerResourceRecordPtr -Name "480-fw" -ZoneName "17.0.10.in-addr.arpa" -
 * To create the A and PTR records for **xubuntu-wan** use the following commands
 ```
 Add-DnsServerResourceRecordA -Name "xubuntu-wan" -ZoneName "quentin.local" -AllowUpdateAny -IPv4Address "10.0.17.100" 
-Add-DnsServerResourceRecordPtr -Name "xubuntu-wan" -ZoneName "17.0.10.in-addr.arpa" -AllowUpdateAny -AgeRecord -PtrDomainName "quentin.local"
+Add-DnsServerResourceRecordPtr -Name "xubuntu-wan" -ZoneName "17.0.10.in-addr.arpa" -AllowUpdateAny -AgeRecord -PtrDomainName "domain"
 ```
 
 * **dc1** only needs a ptr record, use the following command to add it
