@@ -2,7 +2,7 @@
 In this module we are going to install ADDS, DNS, and DHCP on Windows Server Core 2019, turning this into our Domain Controller (1)
 
 ## Sysprep
-* The first step is to sysprep the machine and create a baseline. **Download the run the following PowerShell script**
+* The first step is to sysprep the machine and create a baseline. **Download, read, and run the following PowerShell script**
 
 ``` 
 Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
@@ -12,9 +12,9 @@ Set-Service -Name sshd -StartupType 'Automatic'
 Set-ItemProperty "HKLM:\Software\Microsoft\Powershell\1\ShellIds" -Name ConsolePrompting -Value $true
 New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force
 #Write-Host "Create a deployer user: Enter Password"
-#$pw = Read-Host -AsSecureString
-#New-LocalUser -Name deployer -Password $pw -AccountNeverExpires -PasswordNeverExpires:$true
-#Add-LocalGroupMember -Group Administrators -Member deployer
+$pw = Read-Host -AsSecureString
+New-LocalUser -Name deployer -Password $pw -AccountNeverExpires -PasswordNeverExpires:$true
+Add-LocalGroupMember -Group Administrators -Member deployer
 Write-Host "Pull down unattend.xml and then sysprep the box"
 wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/windows/unattend.xml -Outfile C:\Unattend.xml
 C:\Windows\System32\Sysprep\sysprep.exe /oobe /generalize /unattend:C:\unattend.xml
