@@ -4,4 +4,4 @@
 | 2 | [ADDS, DNS, DHCP](https://github.com/QuentinD901/SYS-480-DevOps/wiki/Active-Directory) | [Video](https://champlain.instructuremedia.com/embed/82f2e3a8-8bee-4cd0-bc98-a6b84a878140), [Video](https://champlain.instructuremedia.com/embed/bce84ed0-4419-4acb-97c1-228e0002e168)
 | 3 | [vCenter](https://github.com/QuentinD901/SYS-480-DevOps/wiki/vCenter) | [Video](https://champlain.instructuremedia.com/embed/623eae81-8090-41cc-abff-54abf61bb31e)
 | 4 | [4.1](https://github.com/QuentinD901/SYS-480-DevOps/wiki/AD-LDAP-SSO), [4.2](https://github.com/QuentinD901/SYS-480-DevOps/wiki/Powershell,-PowerCLI-and-Our-First-Clone) [4.3](https://github.com/QuentinD901/SYS-480-DevOps/wiki/Ubuntu-Server-Base-VM-and-Linked-Clone) | [Video](https://champlain.instructuremedia.com/embed/36598af8-ab77-40aa-a80b-3e866037cb0f), [Video](https://champlain.instructuremedia.com/embed/448004b2-00a9-4ef3-8d3d-46af46766c86)
-| 5 | [Licensing](), | [Video]() 
+| 5 | [Licensing](https://github.com/QuentinD901/SYS-480-DevOps/wiki/Licensing) | [Video]() 
